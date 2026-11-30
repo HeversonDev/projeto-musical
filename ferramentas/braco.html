@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Braço do Violão | Cérebro Musical</title>
+    <link rel="stylesheet" href="../assets/css/braco.css">
+</head>
+<body>
+
+    <header class="cabecalho-pagina">
+        <a href="../index.html" class="botao-voltar">
+            <span aria-hidden="true">←</span>
+            Voltar ao menu
+        </a>
+
+        <h1>Braço do Violão</h1>
+
+        <p>
+            Explore as notas, escalas e graus musicais pelo braço.
+        </p>
+    </header>
+
+    <main class="conteudo-braco">
+
+        <!-- Controles da visualização -->
+        <section
+            class="controles-braco"
+            aria-labelledby="titulo-controles"
+        >
+            <h2 id="titulo-controles">Configurar visualização</h2>
+
+            <div class="campo-controle">
+                <label for="seletor-escala">
+                    Escala musical
+                </label>
+
+                <select id="seletor-escala" name="escala">
+                    <option value="">Nenhuma escala selecionada</option>
+                </select>
+            </div>
+
+            <fieldset class="selecao-graus">
+                <legend>Graus a destacar</legend>
+
+                <div class="opcoes-graus">
+                    <label>
+                        <input type="checkbox" name="graus" value="1">
+                        1º grau
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="graus" value="2">
+                        2º grau
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="graus" value="3">
+                        3º grau
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="graus" value="4">
+                        4º grau
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="graus" value="5">
+                        5º grau
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="graus" value="6">
+                        6º grau
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="graus" value="7">
+                        7º grau
+                    </label>
+                </div>
+            </fieldset>
+
+            <div class="campo-controle">
+                <label for="seletor-casas">
+                    Quantidade de casas
+                </label>
+
+                <select id="seletor-casas" name="casas">
+                    <option value="12" selected>12 casas</option>
+                    <option value="15">15 casas</option>
+                    <option value="18">18 casas</option>
+                    <option value="21">21 casas</option>
+                    <option value="24">24 casas</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Informações da visualização atual -->
+        <section
+            class="informacoes-braco"
+            aria-labelledby="titulo-informacoes"
+        >
+            <h2 id="titulo-informacoes">Visualização atual</h2>
+
+            <p id="resumo-escala">
+                Exibindo todas as notas do braço.
+            </p>
+
+            <p id="resumo-graus">
+                Nenhum grau selecionado.
+            </p>
+        </section>
+
+        <!-- Área onde o JavaScript construirá o braço -->
+        <section
+            class="area-braco"
+            aria-labelledby="titulo-visualizacao"
+        >
+            <h2 id="titulo-visualizacao">
+                Mapa do braço
+            </h2>
+
+            <div
+                id="braco-violao"
+                class="braco-violao"
+                aria-label="Mapa interativo das notas do braço do violão"
+            >
+                <!--
+                    O JavaScript criará aqui as casas,
+                    as cordas e as notas.
+                -->
+            </div>
+        </section>
+
+        <!-- Legenda dos graus -->
+        <section
+            class="legenda-braco"
+            aria-labelledby="titulo-legenda"
+        >
+            <h2 id="titulo-legenda">Legenda dos graus</h2>
+
+            <ul id="legenda-graus">
+                <!-- O JavaScript poderá gerar a legenda. -->
+            </ul>
+        </section>
+
+    </main>
+
+
+
+    <script src="../assets/jscript/memoriaMusical.js"></script>
+    <script src="../assets/jscript/regrasDeCalculos.js"></script>
+    <script src="../assets/jscript/regrasDoBraco.js"></script>
+    <script src="../assets/jscript/renderizacao/braco.js"></script>
+    <script src="../assets/jscript/paginas/braco.js"></script>
+</body>
+</html>

@@ -1,0 +1,544 @@
+/* =========================================================
+   MAPA DAS ESCALAS
+   ========================================================= */
+
+.mapa-escalas {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    padding: 32px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CABEÇALHO DA FERRAMENTA
+   ========================================================= */
+
+.ferramenta-header {
+    margin-bottom: 32px;
+}
+
+.ferramenta-label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    opacity: 0.55;
+}
+
+.ferramenta-header h2 {
+    margin: 0;
+
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+}
+
+.ferramenta-header p {
+    margin: 8px 0 0;
+
+    font-size: 0.95rem;
+    line-height: 1.6;
+
+    opacity: 0.65;
+}
+
+
+/* =========================================================
+   GRUPOS
+   ========================================================= */
+
+.grupo-escalas {
+    margin-bottom: 36px;
+}
+
+.grupo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+}
+
+.grupo-header h3 {
+    margin: 0;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.grupo-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    border-radius: 50%;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    opacity: 0.55;
+}
+
+
+/* =========================================================
+   CONTAINER DA TABELA
+   ========================================================= */
+
+.tabela-container {
+    width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid rgba(128, 128, 128, 0.18);
+    border-radius: 12px;
+}
+
+
+/* =========================================================
+   TABELA
+   ========================================================= */
+
+.tabela-escalas {
+    width: 100%;
+    min-width: 700px;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    table-layout: fixed;
+}
+
+
+/* =========================================================
+   CÉLULAS
+   ========================================================= */
+
+.tabela-escalas th,
+.tabela-escalas td {
+    height: 48px;
+
+    padding: 10px 12px;
+
+    text-align: center;
+    vertical-align: middle;
+
+    border-right: 1px solid rgba(128, 128, 128, 0.12);
+    border-bottom: 1px solid rgba(128, 128, 128, 0.12);
+
+    font-size: 0.9rem;
+
+    transition:
+        background-color 160ms ease,
+        transform 160ms ease,
+        opacity 160ms ease,
+        box-shadow 160ms ease;
+}
+
+
+/* Remove borda da última coluna */
+
+.tabela-escalas th:last-child,
+.tabela-escalas td:last-child {
+    border-right: none;
+}
+
+
+/* Remove borda da última linha */
+
+.tabela-escalas tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================================
+   CABEÇALHO DOS GRAUS
+   ========================================================= */
+
+.linha-qualidades th {
+    height: 38px;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    opacity: 0.55;
+
+    background: rgba(128, 128, 128, 0.04);
+}
+
+
+/* =========================================================
+   LINHA DOS INTERVALOS
+   ========================================================= */
+
+.linha-intervalos th {
+    height: 34px;
+
+    font-size: 0.7rem;
+    font-weight: 500;
+
+    opacity: 0.45;
+
+    background: rgba(128, 128, 128, 0.025);
+}
+
+
+/* =========================================================
+   NOTAS
+   ========================================================= */
+
+.tabela-escalas td {
+    font-size: 1rem;
+    font-weight: 500;
+
+    cursor: default;
+}
+
+
+/* =========================================================
+   HOVER INDIVIDUAL
+   ========================================================= */
+
+.tabela-escalas td:hover {
+    background: rgba(128, 128, 128, 0.10);
+
+    transform: scale(1.03);
+
+    box-shadow:
+        inset 0 0 0 1px rgba(128, 128, 128, 0.18);
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================================================
+   NOTA ATIVA
+   ---------------------------------------------------------
+   O JavaScript adicionará .nota-destacada
+   às ocorrências da mesma nota.
+   ========================================================= */
+
+.tabela-escalas td.nota-destacada {
+    background: rgba(128, 128, 128, 0.12);
+
+    box-shadow:
+        inset 0 0 0 1px rgba(128, 128, 128, 0.25);
+
+    font-weight: 650;
+}
+
+
+/* =========================================================
+   TÔNICAS
+   ========================================================= */
+
+.tabela-escalas td.nota-tonica {
+    font-weight: 650;
+}
+
+
+/* =========================================================
+   ESCALA SELECIONADA
+   ========================================================= */
+
+.escala-selecionada {
+    margin-top: 44px;
+    padding: 28px;
+
+    border: 1px solid rgba(128, 128, 128, 0.18);
+    border-radius: 14px;
+
+    background: rgba(128, 128, 128, 0.025);
+}
+
+.escala-selecionada-header {
+    margin-bottom: 24px;
+}
+
+.escala-selecionada-header h3 {
+    margin: 0;
+
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+
+/* =========================================================
+   NOTAS DA ESCALA SELECIONADA
+   ========================================================= */
+
+.notas-escala-selecionada {
+    display: grid;
+
+    grid-template-columns:
+        repeat(8, minmax(60px, 1fr));
+
+    gap: 8px;
+}
+
+
+.notas-escala-selecionada .nota {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 58px;
+
+    border: 1px solid rgba(128, 128, 128, 0.16);
+    border-radius: 10px;
+
+    font-size: 1rem;
+    font-weight: 500;
+
+    transition:
+        background-color 160ms ease,
+        transform 160ms ease,
+        box-shadow 160ms ease;
+
+    cursor: default;
+}
+
+
+.notas-escala-selecionada .nota:hover {
+    background: rgba(128, 128, 128, 0.10);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+
+
+
+
+.notas-escala-selecionada .nota {
+    flex-direction: column;
+    gap: 3px;
+}
+
+.nota-cifra {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.nota-grau {
+    font-size: 0.68rem;
+    opacity: 0.5;
+}
+
+.nota-intervalo {
+    font-size: 0.68rem;
+    opacity: 0.5;
+}
+
+.notas-escala-selecionada .nota.nota-destacada {
+    background: rgba(128, 128, 128, 0.12);
+
+    box-shadow:
+        inset 0 0 0 1px rgba(128, 128, 128, 0.25);
+}
+
+.notas-escala-selecionada .nota.nota-tonica {
+    font-weight: 700;
+    box-shadow:
+        inset 0 0 0 1px rgba(128, 128, 128, 0.30);
+}
+
+.notas-escala-selecionada .nota:hover {
+    transform: translateY(-1px);
+}
+
+
+
+/* =========================================================
+   LINHA DE ESCALA SELECIONADA
+   ========================================================= */
+
+.tabela-escalas .linha-escala {
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.tabela-escalas .linha-escala:hover {
+    background-color: rgba(128, 128, 128, 0.05);
+}
+
+
+.tabela-escalas .linha-escala.linha-selecionada {
+    background-color: rgba(128, 128, 128, 0.10);
+    box-shadow:
+        inset 3px 0 0 rgba(128, 128, 128, 0.45);
+}
+
+
+.tabela-escalas .linha-escala.linha-selecionada td {
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   ESCALA SELECIONADA
+   ========================================================= */
+
+.escala-selecionada {
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+
+.escala-selecionada:has(.nota) {
+    border-color: rgba(128, 128, 128, 0.35);
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+
+
+
+
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .mapa-escalas {
+        padding: 20px 14px;
+    }
+
+    .ferramenta-header h2 {
+        font-size: 1.6rem;
+    }
+
+    .escala-selecionada {
+        padding: 20px;
+    }
+
+    .notas-escala-selecionada {
+        grid-template-columns:
+            repeat(4, minmax(60px, 1fr));
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .notas-escala-selecionada {
+        grid-template-columns:
+            repeat(2, minmax(60px, 1fr));
+    }
+}
+
+@media (min-width: 1440px) {
+    .mapa-escalas {
+        width: min(1360px, calc(100% - 80px));
+        padding: 40px;
+    }
+
+    .tabela-escalas th,
+    .tabela-escalas td {
+        height: 54px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .mapa-escalas {
+        width: 100%;
+        padding: 18px 10px;
+    }
+
+    .ferramenta-header h2 {
+        font-size: 1.4rem;
+    }
+
+    .grupo-escalas {
+        margin-bottom: 26px;
+    }
+
+    .tabela-escalas {
+        min-width: 640px;
+    }
+
+    .tabela-escalas th,
+    .tabela-escalas td {
+        height: 42px;
+        padding: 7px 8px;
+        font-size: 0.82rem;
+    }
+
+    .escala-selecionada {
+        padding: 14px;
+    }
+
+    .notas-escala-selecionada {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .notas-escala-selecionada .nota {
+        min-height: 52px;
+    }
+}
+
+/* =========================================================
+   estilização do botão de voltar ao topo
+   ========================================================= */
+
+
+.botao-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 24px;
+    padding: 9px 14px;
+
+    color: #475569;
+    background-color: #ffffff;
+
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.botao-voltar:hover {
+    color: #1d4ed8;
+    background-color: #f1f5f9;
+    border-color: #bfdbfe;
+}
+
+.botao-voltar:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 3px;
+}
+
+.botao-voltar span {
+    font-size: 1.15rem;
+    line-height: 1;
+}

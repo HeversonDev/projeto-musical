@@ -1,0 +1,409 @@
+
+/* 1. Configurações da página */
+
+body {
+    margin: 0;
+    background-color: #F7F8FA;
+    color: #202A35;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* 2. Cabeçalho */
+
+.cabecalho-principal {
+    width: min(1120px, calc(100% - 48px));
+    min-height: 84px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    border-bottom: 1px solid #E5E9EE;
+}
+
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.marca-icone {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+    background-color: #E6EDF5;
+    color: #355C80;
+
+    font-size: 1.6rem;
+}
+
+.etiqueta-versao {
+    color: #75808C;
+    font-size: 0.84rem;
+}
+
+
+/* 3. Conteúdo principal */
+
+.conteudo-principal {
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+
+/* 4. Apresentação */
+
+.apresentacao {
+    max-width: 760px;
+    padding: 76px 0 66px;
+}
+
+.apresentacao-etiqueta,
+.texto-sobrelinha {
+    color: #587B9D;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.apresentacao h1 {
+    margin: 18px 0;
+
+    font-size: clamp(2.2rem, 5vw, 3.7rem);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    font-weight: 700;
+}
+
+.apresentacao h1 span {
+    display: block;
+    color: #587B9D;
+}
+
+.apresentacao-descricao {
+    max-width: 620px;
+    margin: 0;
+
+    color: #697582;
+    font-size: 1.04rem;
+    line-height: 1.8;
+}
+
+.botao-principal {
+    width: fit-content;
+    min-height: 46px;
+    margin-top: 27px;
+    padding: 0 19px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border: 1px solid #355C80;
+    border-radius: 8px;
+
+    background-color: #355C80;
+    color: #FFFFFF;
+
+    font-size: 0.92rem;
+    font-weight: 600;
+
+    transition:
+        background-color 180ms ease,
+        transform 180ms ease;
+}
+
+.botao-principal:hover {
+    background-color: #294966;
+    transform: translateY(-1px);
+}
+
+
+/* 5. Seção das ferramentas */
+
+.secao-ferramentas {
+    padding: 10px 0 76px;
+    scroll-margin-top: 24px;
+}
+
+.cabecalho-secao {
+    margin-bottom: 25px;
+
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.cabecalho-secao h2 {
+    margin: 9px 0 0;
+
+    font-size: 1.65rem;
+    letter-spacing: -0.7px;
+}
+
+.cabecalho-secao > p {
+    margin: 0 0 3px;
+    color: #78838E;
+    font-size: 0.9rem;
+}
+
+
+/* 6. Grade dos cartões */
+
+.grade-ferramentas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.cartao-ferramenta {
+    min-width: 0;
+    min-height: 245px;
+    padding: 23px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+
+    border: 1px solid #E3E8ED;
+    border-radius: 12px;
+
+    background-color: #FFFFFF;
+
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+.cartao-ferramenta:hover {
+    border-color: #B9CADB;
+    box-shadow: 0 8px 24px rgb(35 58 80 / 6%);
+    transform: translateY(-3px);
+}
+
+.cartao-ferramenta:focus-visible,
+.botao-principal:focus-visible,
+.marca:focus-visible {
+    outline: 3px solid #8EB5D9;
+    outline-offset: 4px;
+}
+
+.icone-ferramenta {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 10px;
+    background-color: #EDF2F7;
+    color: #42698D;
+}
+
+.icone-ferramenta svg {
+    width: 25px;
+    height: 25px;
+}
+
+.cartao-conteudo {
+    width: 100%;
+
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.cartao-titulo {
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.cartao-descricao {
+    margin-top: 9px;
+
+    color: #73808D;
+    font-size: 0.88rem;
+    line-height: 1.65;
+}
+
+.cartao-link {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    color: #42698D;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+
+/* 7. Rodapé */
+
+.rodape-principal {
+    width: min(1120px, calc(100% - 48px));
+    min-height: 70px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    border-top: 1px solid #E5E9EE;
+
+    color: #89939D;
+    font-size: 0.82rem;
+}
+
+
+/* 8. Ajustes para telas menores */
+
+@media (max-width: 900px) {
+    .grade-ferramentas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .apresentacao {
+        padding-top: 60px;
+    }
+}
+
+@media (max-width: 560px) {
+    .cabecalho-principal,
+    .conteudo-principal,
+    .rodape-principal {
+        width: calc(100% - 32px);
+    }
+
+    .cabecalho-principal {
+        min-height: 72px;
+    }
+
+    .marca {
+        font-size: 1rem;
+    }
+
+    .etiqueta-versao {
+        max-width: 110px;
+        text-align: right;
+        font-size: 0.74rem;
+    }
+
+    .apresentacao {
+        padding: 54px 0 48px;
+    }
+
+    .apresentacao h1 {
+        letter-spacing: -1.2px;
+    }
+
+    .apresentacao-descricao {
+        font-size: 0.96rem;
+    }
+
+    .cabecalho-secao {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cabecalho-secao h2 {
+        font-size: 1.45rem;
+    }
+
+    .grade-ferramentas {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .cartao-ferramenta {
+        min-height: 220px;
+        padding: 20px;
+    }
+
+    .rodape-principal {
+        padding: 18px 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .cabecalho-principal,
+    .conteudo-principal,
+    .rodape-principal {
+        width: min(1320px, calc(100% - 96px));
+    }
+
+    .grade-ferramentas {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .cartao-ferramenta {
+        min-height: 260px;
+        padding: 26px;
+    }
+}
+
+@media (max-width: 380px) {
+    .cabecalho-principal,
+    .conteudo-principal,
+    .rodape-principal {
+        width: calc(100% - 24px);
+    }
+
+    .etiqueta-versao {
+        max-width: 88px;
+        font-size: 0.68rem;
+    }
+
+    .apresentacao h1 {
+        font-size: clamp(1.9rem, 10vw, 2.2rem);
+    }
+
+    .botao-principal {
+        min-height: 44px;
+        padding-inline: 14px;
+        font-size: 0.86rem;
+    }
+
+    .cartao-ferramenta {
+        min-height: 210px;
+        padding: 17px;
+        gap: 15px;
+    }
+}

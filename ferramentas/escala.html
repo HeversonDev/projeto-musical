@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala Maior | Cérebro Musical</title>
+    <link rel="stylesheet" href="../assets/css/escala.css">
+</head>
+<body>
+    
+
+     <main>
+        <section
+            class="ferramenta escala"
+            id="ferramentaEscala"
+        >
+
+            <!-- ================================================= -->
+            <!-- CABEÇALHO -->
+            <!-- ================================================= -->
+
+            <header class="ferramenta-header">
+
+                <a href="../index.html" class="botao-voltar">
+                    <span aria-hidden="true">←</span>
+                    Voltar ao menu
+                </a>
+
+                <div>
+
+                    <span class="ferramenta-label">
+                        TEORIA MUSICAL
+                    </span>
+
+                    <h2>
+                        Escala Maior
+                    </h2>
+
+                    <p>
+                        Escolha uma tonalidade para estudar
+                        sua estrutura e suas notas.
+                    </p>
+
+                </div>
+
+            </header>
+
+
+            <!-- ================================================= -->
+            <!-- ESCOLHA DA TONALIDADE -->
+            <!-- ================================================= -->
+
+            <section class="selecao-tonalidade">
+
+                <header class="secao-header">
+
+                    <span class="ferramenta-label">
+                        TONALIDADE
+                    </span>
+
+                    <h3>
+                        Escolha uma tonalidade
+                    </h3>
+
+                </header>
+
+
+                <!-- TONALIDADES COM SUSTENIDOS -->
+
+                <div class="grupo-tonalidades">
+
+                    <div class="grupo-tonalidades-header">
+
+                        <h4>
+                            Sustenidos
+                        </h4>
+
+                        <span>
+                            ♯
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="tonalidades"
+                        id="tonalidadesSustenidos"
+                    >
+                    </div>
+
+                </div>
+
+
+                <!-- TONALIDADES COM BEMÓIS -->
+
+                <div class="grupo-tonalidades">
+
+                    <div class="grupo-tonalidades-header">
+
+                        <h4>
+                            Bemóis
+                        </h4>
+
+                        <span>
+                            ♭
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="tonalidades"
+                        id="tonalidadesBemols"
+                    >
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- ESCALA SELECIONADA -->
+            <!-- ================================================= -->
+
+            <section
+                class="escala-detalhes"
+                id="escalaDetalhes"
+                hidden
+            >
+
+                <header class="escala-detalhes-header">
+
+                    <span class="ferramenta-label">
+                        ESCALA SELECIONADA
+                    </span>
+
+                    <h3 id="nomeEscala">
+                        —
+                    </h3>
+
+                </header>
+
+
+                <!-- ================================================= -->
+                <!-- VISÃO GERAL DA ESCALA -->
+                <!-- ================================================= -->
+
+                <div class="escala-visao-geral">
+
+                    <!-- NOTAS -->
+
+                    <div class="linha-estrutura">
+
+                        <span class="estrutura-label">
+                            Notas
+                        </span>
+
+                        <div
+                            class="estrutura-valores"
+                            id="linhaNotas"
+                        >
+                        </div>
+
+                    </div>
+
+
+                    <!-- GRAUS -->
+
+                    <div class="linha-estrutura">
+
+                        <span class="estrutura-label">
+                            Graus
+                        </span>
+
+                        <div
+                            class="estrutura-valores"
+                            id="linhaGraus"
+                        >
+                        </div>
+
+                    </div>
+
+
+                    <!-- INTERVALOS -->
+
+                    <div class="linha-estrutura">
+
+                        <span class="estrutura-label">
+                            Intervalos
+                        </span>
+
+                        <div
+                            class="estrutura-valores"
+                            id="linhaIntervalos"
+                        >
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- DETALHAMENTO DAS NOTAS -->
+                <!-- ================================================= -->
+
+                <section class="notas-detalhes">
+
+                    <header class="secao-header">
+
+                        <span class="ferramenta-label">
+                            ESTRUTURA
+                        </span>
+
+                        <h3>
+                            Notas da escala
+                        </h3>
+
+                    </header>
+
+
+                    <div class="tabela-container">
+
+                        <table class="tabela-notas">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Grau
+                                    </th>
+
+                                    <th>
+                                        Nota
+                                    </th>
+
+                                    <th>
+                                        Intervalo
+                                    </th>
+
+                                    <th>
+                                        Função
+                                    </th>
+
+                                    <th>
+                                        Semitons
+                                    </th>
+
+                                    <th>
+                                        Oitava
+                                    </th>
+
+                                    <th>
+                                        Tipo
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tabelaNotas">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================================================= -->
+
+    <script src="../assets/jscript/memoriaMusical.js"></script>
+    <script src="../assets/jscript/regrasDeCalculos.js"></script>
+    <script src="../assets/jscript/renderizacao/escala.js"></script>
+
+</body>
+</html>

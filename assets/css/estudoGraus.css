@@ -1,0 +1,812 @@
+/* =========================================================
+   ESTUDO DE GRAUS
+   ========================================================= */
+
+
+/* =========================================================
+   1. LAYOUT PRINCIPAL
+   ========================================================= */
+
+.estudo-graus {
+    width: min(calc(100% - 40px), 1000px);
+    margin: 0 auto;
+    padding: 32px 0 60px;
+    color: inherit;
+}
+
+
+/* =========================================================
+   2. CABEÇALHO DA FERRAMENTA
+   ========================================================= */
+
+.ferramenta-header {
+    margin-bottom: 32px;
+}
+
+.ferramenta-header h1 {
+    margin: 6px 0 8px;
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.ferramenta-header p {
+    max-width: 600px;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    opacity: 0.7;
+}
+
+.ferramenta-label {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    opacity: 0.55;
+}
+
+
+/* =========================================================
+   3. BOTÃO VOLTAR
+   ========================================================= */
+
+.botao-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding: 9px 14px;
+    color: #475569;
+    background-color: #ffffff;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.botao-voltar:hover {
+    color: #1d4ed8;
+    background-color: #f1f5f9;
+    border-color: #bfdbfe;
+}
+
+.botao-voltar:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 3px;
+}
+
+.botao-voltar span {
+    font-size: 1.15rem;
+    line-height: 1;
+}
+
+
+/* =========================================================
+   4. CONFIGURAÇÃO E CABEÇALHOS DE SEÇÃO
+   ========================================================= */
+
+.configuracao-estudo,
+.area-exercicio,
+.resultado-estudo {
+    border: 1px solid rgba(128, 128, 128, 0.16);
+    border-radius: 14px;
+    background: rgba(128, 128, 128, 0.025);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.025);
+}
+
+.configuracao-estudo {
+    padding: 24px;
+}
+
+.secao-header {
+    margin-bottom: 22px;
+}
+
+.secao-header h2 {
+    margin: 5px 0 6px;
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+}
+
+.secao-header p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    opacity: 0.65;
+}
+
+
+/* =========================================================
+   5. GRUPOS E CAMPOS DE CONFIGURAÇÃO
+   ========================================================= */
+
+.grupo-configuracao {
+    min-width: 0;
+    margin: 0 0 24px;
+    padding: 0;
+    border: 0;
+}
+
+.grupo-configuracao legend {
+    width: 100%;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.texto-ajuda {
+    margin: -4px 0 12px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    opacity: 0.6;
+}
+
+.campo-configuracao {
+    margin: 0 0 26px;
+}
+
+.campo-configuracao > label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.campo-configuracao select {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: 8px;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.campo-configuracao select:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   6. OPÇÕES DE RÁDIO
+   ========================================================= */
+
+.opcao-radio {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 12px 14px;
+    border: 1px solid rgba(128, 128, 128, 0.15);
+    border-radius: 9px;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.opcao-radio:hover {
+    background: rgba(128, 128, 128, 0.04);
+    border-color: rgba(128, 128, 128, 0.3);
+}
+
+.opcao-radio:has(input:checked) {
+    background: rgba(59, 130, 246, 0.045);
+    border-color: rgba(59, 130, 246, 0.45);
+}
+
+.opcao-radio input {
+    flex-shrink: 0;
+    margin: 3px 0 0;
+    accent-color: #2563eb;
+}
+
+.opcao-radio span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.opcao-radio strong {
+    font-weight: 600;
+}
+
+.opcao-radio small {
+    font-size: 0.8rem;
+    opacity: 0.65;
+}
+
+
+/* =========================================================
+   7. SELEÇÃO DOS GRAUS
+   ========================================================= */
+
+.selecao-graus {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.selecao-graus label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid rgba(128, 128, 128, 0.16);
+    border-radius: 8px;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.selecao-graus label:hover {
+    background: rgba(128, 128, 128, 0.045);
+    border-color: rgba(128, 128, 128, 0.3);
+}
+
+.selecao-graus label:has(input:checked) {
+    background: rgba(59, 130, 246, 0.06);
+    border-color: rgba(59, 130, 246, 0.45);
+}
+
+.selecao-graus input {
+    margin: 0;
+    accent-color: #2563eb;
+}
+
+.selecao-graus span {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   8. BOTÕES
+   ========================================================= */
+
+.botao-principal,
+.botao-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.botao-principal {
+    width: 100%;
+    color: #ffffff;
+    background: #334155;
+    border: 1px solid #334155;
+}
+
+.botao-principal:hover {
+    background: #1e293b;
+    border-color: #1e293b;
+}
+
+.botao-secundario {
+    margin-top: 12px;
+    color: inherit;
+    background: transparent;
+    border: 1px solid rgba(128, 128, 128, 0.24);
+}
+
+.botao-secundario:hover {
+    background: rgba(128, 128, 128, 0.07);
+    border-color: rgba(128, 128, 128, 0.4);
+}
+
+.botao-principal:focus-visible,
+.botao-secundario:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 3px;
+}
+
+.botao-principal:disabled,
+.botao-secundario:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   9. MENSAGENS
+   ========================================================= */
+
+.mensagem-configuracao {
+    margin: 14px 0 0;
+    padding: 11px 13px;
+    border: 1px solid rgba(220, 120, 60, 0.3);
+    border-radius: 8px;
+    background: rgba(220, 120, 60, 0.06);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.mensagem-interacao {
+    min-height: 1.5rem;
+    color: #475569;
+    line-height: 1.5;
+}
+
+/* Alerta de lacunas não preenchidas */
+
+.mensagem-interacao.alerta-lacunas {
+    color: #b42318;
+    font-weight: 600;
+    animation: pulsarAlerta 0.7s ease-in-out 4;
+}
+
+@keyframes pulsarAlerta {
+    0%,
+    100% {
+        color: #b42318;
+        background-color: transparent;
+    }
+
+    50% {
+        color: #ffffff;
+        background-color: #dc3545;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mensagem-interacao.alerta-lacunas {
+        animation: none;
+        color: #b42318;
+        background-color: #fce8e6;
+    }
+}
+
+
+/* =========================================================
+   10. ÁREAS DO EXERCÍCIO E RESULTADO
+   ========================================================= */
+
+.area-exercicio,
+.resultado-estudo {
+    margin-top: 28px;
+    padding: 24px;
+}
+
+
+/* =========================================================
+   11. CARDS DOS GRAUS
+   ========================================================= */
+
+.tabela-estudo-graus {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin: 1.25rem 0 2rem;
+    border: none;
+}
+
+/* A estrutura semântica da tabela é mantida. */
+
+.tabela-estudo-graus thead {
+    display: none;
+}
+
+.tabela-estudo-graus tbody {
+    display: contents;
+}
+
+.tabela-estudo-graus tr {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #dce3ec;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.tabela-estudo-graus td {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    text-align: center;
+}
+
+.tabela-estudo-graus td:first-child {
+    min-height: 32px;
+    font-weight: 600;
+}
+
+.tabela-estudo-graus td:last-child {
+    min-height: 48px;
+    padding-top: 10px;
+    border-top: 1px solid #e5eaf0;
+    font-size: 1.1rem;
+}
+
+
+/* =========================================================
+   12. LACUNAS E BANCO DE NOTAS
+   ========================================================= */
+
+.tabela-estudo-graus .lacuna-grau {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px;
+    border: 1px dashed #91a9c9;
+    border-radius: 7px;
+    background: #f8fafc;
+    color: #334155;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tabela-estudo-graus .lacuna-grau:hover {
+    border-color: #64748b;
+    background: #f1f5f9;
+}
+
+.tabela-estudo-graus .lacuna-grau.selecionado {
+    border: 2px solid #4778bd;
+    background: #eaf2ff;
+    color: #1d4ed8;
+}
+
+.banco-notas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1rem 0 1.5rem;
+}
+
+.botao-nota {
+    min-width: 48px;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.botao-nota:hover:not(:disabled) {
+    border-color: #64748b;
+    background: #f1f5f9;
+}
+
+.botao-nota:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.botao-nota.selecionado {
+    border-color: #2563eb;
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+
+/* =========================================================
+   13. RESULTADO DA CORREÇÃO
+   ========================================================= */
+
+.resposta-correta {
+    color: #166534;
+    font-weight: 600;
+}
+
+.resposta-incorreta {
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+#conteudoResultado > p {
+    line-height: 1.6;
+}
+
+#conteudoResultado .botao-principal {
+    margin-top: 1.25rem;
+}
+
+
+/* =========================================================
+   14. ACESSIBILIDADE E ELEMENTOS OCULTOS
+   ========================================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   15. RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 700px) {
+    .estudo-graus {
+        width: calc(100% - 24px);
+        padding-top: 24px;
+        padding-bottom: 40px;
+    }
+
+    .configuracao-estudo,
+    .area-exercicio,
+    .resultado-estudo {
+        padding: 17px;
+        border-radius: 12px;
+    }
+
+    .selecao-graus {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ferramenta-header {
+        margin-bottom: 24px;
+    }
+
+    .tabela-estudo-graus {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .tabela-estudo-graus tr {
+        padding: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .lacuna-grau {
+        min-width: 0;
+    }
+
+    .botao-nota {
+        min-width: 42px;
+        padding: 0.55rem 0.65rem;
+    }
+}
+
+@media (max-width: 450px) {
+    .tabela-estudo-graus {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 380px) {
+    .selecao-graus {
+        grid-template-columns: 1fr;
+    }
+
+    .opcao-radio {
+        padding: 11px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .estudo-graus {
+        width: min(1180px, calc(100% - 96px));
+    }
+
+    .configuracao-estudo,
+    .area-exercicio,
+    .resultado-estudo {
+        padding: 30px;
+    }
+
+    .tabela-estudo-graus {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .estudo-graus {
+        width: calc(100% - 20px);
+        padding-top: 16px;
+    }
+
+    .configuracao-estudo,
+    .area-exercicio,
+    .resultado-estudo {
+        padding: 13px;
+    }
+
+    .tabela-estudo-graus {
+        gap: 7px;
+    }
+
+    .tabela-estudo-graus tr {
+        min-width: 0;
+        padding: 7px;
+    }
+
+    .botao-nota,
+    .botao-alternativa-grau {
+        min-height: 44px;
+        padding: 8px 6px;
+        font-size: 0.82rem;
+    }
+
+    .nota-apresentada {
+        min-height: 84px;
+        font-size: 2.1rem;
+    }
+
+    .tabela-revisao {
+        font-size: 0.76rem;
+    }
+}
+
+
+
+/* =========================================================
+   NÍVEL 2 — IDENTIFICAR O GRAU
+   ========================================================= */
+
+.pergunta-grau {
+    margin-top: 24px;
+}
+
+.nota-apresentada {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 180px);
+    min-height: 100px;
+    margin: 20px auto;
+    border: 1px solid #dce3ec;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.alternativas-graus {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.botao-alternativa-grau {
+    min-height: 48px;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.botao-alternativa-grau:hover:not(:disabled) {
+    border-color: #64748b;
+    background: #f1f5f9;
+}
+
+.botao-alternativa-grau:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 3px;
+}
+
+.botao-alternativa-grau:disabled {
+    cursor: default;
+    opacity: 0.8;
+}
+
+.botao-alternativa-grau.alternativa-correta {
+    border-color: #16a34a;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.botao-alternativa-grau.alternativa-incorreta {
+    border-color: #dc2626;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+@media (max-width: 480px) {
+    .alternativas-graus {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+
+/* =========================================================
+   REVISÃO DAS RESPOSTAS — NÍVEL 2
+   ========================================================= */
+
+.titulo-revisao {
+    margin-top: 32px;
+    margin-bottom: 16px;
+}
+
+.tabela-revisao {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+    background: #ffffff;
+    color: #334155;
+}
+
+.tabela-revisao th,
+.tabela-revisao td {
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.tabela-revisao th {
+    background: #f1f5f9;
+    font-weight: 600;
+}
+
+.revisao-acerto {
+    color: #166534;
+    font-weight: 700;
+}
+
+.revisao-erro {
+    color: #b91c1c;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .tabela-revisao {
+        font-size: 0.85rem;
+    }
+
+    .tabela-revisao th,
+    .tabela-revisao td {
+        padding: 8px 5px;
+        overflow-wrap: anywhere;
+    }
+}

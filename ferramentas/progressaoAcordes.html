@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Visualize progressões de acordes em diferentes tonalidades e pratique no seu instrumento.">
+    <title>Estudo de Progressões | Cérebro Musical</title>
+    <link rel="stylesheet" href="../assets/css/progressaoAcordes.css">
+</head>
+<body>
+    <main class="ferramenta progressao-acordes">
+        <header class="ferramenta-header">
+            <a href="../index.html" class="botao-voltar">
+                <span aria-hidden="true">←</span>
+                Voltar ao menu
+            </a>
+            <span class="ferramenta-label">PRÁTICA MUSICAL</span>
+            <h1>Estudo de Progressões</h1>
+            <p>Visualize progressões de acordes em diferentes tonalidades e pratique no seu instrumento.</p>
+        </header>
+
+        <section class="painel-configuracao" aria-labelledby="tituloConfiguracao">
+            <header class="secao-header">
+                <h2 id="tituloConfiguracao">Escolha uma progressão</h2>
+                <p>Selecione a tonalidade e uma sequência para ver os acordes correspondentes.</p>
+            </header>
+
+            <div class="configuracoes-progressao">
+                <div class="campo-configuracao">
+                    <label for="seletorTonalidade">Tonalidade maior</label>
+                    <select id="seletorTonalidade">
+                        <option value="">Selecione uma tonalidade</option>
+                    </select>
+                </div>
+
+                <div class="campo-configuracao">
+                    <label for="seletorProgressao">Progressão</label>
+                    <select id="seletorProgressao">
+                        <option value="">Selecione uma progressão</option>
+                    </select>
+                </div>
+            </div>
+
+            <fieldset class="opcoes-exibicao">
+                <legend>O que deseja mostrar?</legend>
+                <label>
+                    <input type="checkbox" id="mostrarGraus" checked>
+                    <span>Mostrar graus</span>
+                </label>
+                <label>
+                    <input type="checkbox" id="mostrarCifras" checked>
+                    <span>Mostrar cifra do acorde</span>
+                </label>
+            </fieldset>
+        </section>
+
+        <section class="area-progressao" id="areaProgressao" aria-live="polite" aria-labelledby="tituloProgressao" hidden>
+            <header class="area-progressao-header">
+                <span class="ferramenta-label">PROGRESSÃO SELECIONADA</span>
+                <h2 id="tituloProgressao"></h2>
+                <p id="descricaoProgressao"></p>
+            </header>
+            <div class="cards-progressao" id="cardsProgressao"></div>
+        </section>
+    </main>
+
+    <script src="../assets/jscript/memoriaMusical.js"></script>
+    <script src="../assets/jscript/regrasDeCalculos.js"></script>
+    <script src="../assets/jscript/renderizacao/progressaoAcordes.js"></script>
+    <script src="../assets/jscript/paginas/progressaoAcordes.js"></script>
+</body>
+</html>

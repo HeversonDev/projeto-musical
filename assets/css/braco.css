@@ -1,0 +1,594 @@
+
+/* ========================================
+   1. CONFIGURAÇÕES GERAIS DA PÁGINA
+======================================== */
+
+.conteudo-braco {
+    width: min(1200px, 94%);
+    margin: 0 auto;
+    padding: 24px 0 40px;
+    color: #28323c;
+}
+
+.cabecalho-pagina {
+    width: min(1200px, 94%);
+    margin: 0 auto;
+    padding: 24px 0 12px;
+}
+
+.cabecalho-pagina h1 {
+    margin: 16px 0 8px;
+}
+
+.cabecalho-pagina p {
+    margin: 0;
+    color: #687582;
+}
+
+.link-voltar {
+    color: #526477;
+    text-decoration: none;
+}
+
+.link-voltar:hover {
+    text-decoration: underline;
+}
+
+.conteudo-braco h2 {
+    margin: 0 0 18px;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   2. CONTROLES
+======================================== */
+
+.controles-braco,
+.informacoes-braco,
+.area-braco,
+.legenda-braco {
+    margin-bottom: 24px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e2e7eb;
+    border-radius: 12px;
+}
+
+.campo-controle {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.campo-controle label,
+.selecao-graus legend {
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.campo-controle select {
+    width: 100%;
+    max-width: 360px;
+    padding: 11px 12px;
+    border: 1px solid #d3dae1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #28323c;
+    font: inherit;
+}
+
+.campo-controle select:focus,
+.controles-braco input:focus-visible {
+    outline: 2px solid #7899ba;
+    outline-offset: 2px;
+}
+
+.selecao-graus {
+    margin: 0 0 22px;
+    padding: 0;
+    border: none;
+}
+
+.selecao-graus legend {
+    margin-bottom: 12px;
+}
+
+.opcoes-graus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.opcoes-graus label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid #e0e5e9;
+    border-radius: 8px;
+    background: #f8fafb;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.opcoes-graus label:hover {
+    background: #eef2f5;
+}
+
+.opcoes-graus input {
+    accent-color: #526f8b;
+}
+
+
+/* ========================================
+   3. INFORMAÇÕES DA VISUALIZAÇÃO
+======================================== */
+
+.informacoes-braco p {
+    margin: 8px 0 0;
+    color: #687582;
+    font-size: 0.92rem;
+}
+
+
+/* ========================================
+   4. ÁREA DO BRAÇO
+======================================== */
+
+.area-braco {
+    overflow-x: auto;
+}
+
+.braco-violao {
+    --largura-identificacao: 52px;
+    --largura-minima-casa: 44px;
+
+    min-width: calc(
+    var(--largura-identificacao) +
+    (
+        var(--quantidade-colunas, 13) *
+        var(--largura-minima-casa)
+    )
+);
+
+    padding: 12px 0;
+}
+
+/* Cabeçalho dos números das casas */
+
+
+.cabecalho-casas {
+    display: grid;
+
+    grid-template-columns:
+        var(--largura-identificacao)
+        repeat(
+            var(--quantidade-colunas, 13),
+            minmax(var(--largura-minima-casa), 1fr)
+        );
+
+    margin-bottom: 8px;
+}
+
+
+.cabecalho-casas > .identificacao-corda {
+    font-size: 0.7rem;
+    color: #85919c;
+}
+
+.cabecalho-casas > .numero-casa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--largura-minima-casa);
+    padding: 8px 0;
+    color: #71808d;
+    font-size: 0.78rem;
+}
+
+/* Cada linha representa uma corda */
+
+.linha-corda {
+    display: grid;
+    grid-template-columns:
+        var(--largura-identificacao)
+        minmax(0, 1fr);
+
+    min-height: 48px;
+}
+
+.identificacao-corda {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #687582;
+    font-size: 0.85rem;
+}
+
+/* Casas de cada corda */
+
+.posicoes-corda {
+    display: grid;
+
+    grid-template-columns: repeat(
+        var(--quantidade-colunas, 13),
+        minmax(var(--largura-minima-casa), 1fr)
+    );
+
+    position: relative;
+    align-items: stretch;
+}
+
+/* Linha horizontal que representa a corda */
+
+.posicoes-corda::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #aab3bc;
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Cada posição corresponde a uma casa */
+
+.posicao-braco {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+
+    min-width: var(--largura-minima-casa);
+    min-height: 48px;
+
+    border-right: 1px solid #d8dee4;
+    background: transparent;
+}
+
+/* Marca visual da pestana na casa zero */
+
+.posicao-braco[data-casa="0"] {
+    border-right: 3px solid #929da8;
+}
+
+/* Círculo que contém a cifra da nota */
+
+.texto-nota {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 28px;
+    height: 28px;
+    padding: 0 4px;
+
+    border: 1px solid #dce2e7;
+    border-radius: 50%;
+
+    background: #ffffff;
+    color: #44515e;
+
+    font-size: 0.76rem;
+    font-weight: 500;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+/* Número do grau exibido ao lado da nota */
+
+.texto-grau {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 17px;
+    height: 17px;
+
+    border-radius: 50%;
+    background: rgb(255 255 255 / 85%);
+    color: #35414c;
+
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+
+/* Notas que pertencem à escala */
+
+.posicao-braco.pertence-a-escala:not(.destacada) .texto-nota {
+    background-color: #5e5e5e5e;
+    border-color: #8EADCA;
+    color: #263F56;
+    box-shadow: 0 0 0 2px rgb(142 173 202 / 18%);
+}
+
+
+/* Interação visual ao passar o mouse */
+
+.posicao-braco:hover .texto-nota {
+    border-color: #526f8b;
+}
+
+
+/* ========================================
+   5. CORES DOS GRAUS
+   As cores pertencem ao CSS, não ao JavaScript.
+======================================== */
+
+.posicao-braco.destacada.grau-1 .texto-nota {
+    background: #F6C177;
+    border-color: #E4A94E;
+    color: #49371F;
+}
+
+.posicao-braco.destacada.grau-2 .texto-nota {
+    background: #f56e6e;
+    border-color: #dd4e4e;
+    color: #493F20;
+}
+
+.posicao-braco.destacada.grau-3 .texto-nota {
+    background: #8EC5E8;
+    border-color: #69A9D4;
+    color: #203D50;
+}
+
+.posicao-braco.destacada.grau-4 .texto-nota {
+    background: #B9A7D9;
+    border-color: #9A83C3;
+    color: #392D4C;
+}
+
+.posicao-braco.destacada.grau-5 .texto-nota {
+    background: #9FD3A8;
+    border-color: #7DBB89;
+    color: #25422D;
+}
+
+.posicao-braco.destacada.grau-6 .texto-nota {
+    background: #E8A6C8;
+    border-color: #D486B0;
+    color: #4D2B3D;
+}
+
+.posicao-braco.destacada.grau-7 .texto-nota {
+    background: #7471c5;
+    border-color: #909DAA;
+    color: #29343E;
+}
+
+
+/* ========================================
+   6. LEGENDA
+======================================== */
+
+.legenda-braco ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.legenda-braco li {
+    color: #586673;
+    font-size: 0.88rem;
+}
+
+
+/* ========================================
+   7. TELAS MENORES
+======================================== */
+
+@media (max-width: 600px) {
+    .conteudo-braco {
+        width: calc(100% - 24px);
+        padding-top: 16px;
+    }
+
+    .cabecalho-pagina {
+        width: calc(100% - 24px);
+    }
+
+    .controles-braco,
+    .informacoes-braco,
+    .area-braco,
+    .legenda-braco {
+        padding: 14px;
+        margin-bottom: 16px;
+    }
+
+    .opcoes-graus {
+        gap: 7px;
+    }
+
+    .opcoes-graus label {
+        padding: 8px 9px;
+        font-size: 0.82rem;
+    }
+
+    .campo-controle select {
+        max-width: none;
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .cabecalho-pagina h1 {
+        font-size: clamp(1.55rem, 6vw, 2rem);
+        line-height: 1.2;
+    }
+}
+
+@media (min-width: 1000px) {
+    .conteudo-braco,
+    .cabecalho-pagina {
+        width: min(1360px, calc(100% - 64px));
+    }
+
+    .controles-braco {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 28px;
+    }
+
+    .controles-braco .selecao-graus {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 380px) {
+    .conteudo-braco,
+    .cabecalho-pagina {
+        width: calc(100% - 20px);
+    }
+
+    .controles-braco,
+    .informacoes-braco,
+    .area-braco,
+    .legenda-braco {
+        padding: 12px;
+    }
+
+    .opcoes-graus label {
+        gap: 5px;
+        padding: 7px;
+        font-size: 0.76rem;
+    }
+
+    .braco-violao {
+        --largura-identificacao: 42px;
+        --largura-minima-casa: 36px;
+    }
+
+    .texto-nota {
+        min-width: 24px;
+        height: 24px;
+        font-size: 0.68rem;
+    }
+}
+
+
+/* 8. Marcadores coloridos da legenda */
+.legenda-braco .marcador-grau {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* Cores correspondentes aos graus do braço */
+.legenda-braco .marcador-grau.grau-1 {
+    background-color: #F6C177;
+    border-color: #E4A94E;
+    color: #49371F;
+}
+
+.legenda-braco .marcador-grau.grau-2 {
+    background-color: #f56e6e;
+    border-color: #dd4e4e;
+    color: #493F20;
+}
+
+.legenda-braco .marcador-grau.grau-3 {
+    background-color: #8EC5E8;
+    border-color: #69A9D4;
+    color: #203D50;
+}
+
+.legenda-braco .marcador-grau.grau-4 {
+    background-color: #B9A7D9;
+    border-color: #9A83C3;
+    color: #392D4C;
+}
+
+.legenda-braco .marcador-grau.grau-5 {
+    background-color: #9FD3A8;
+    border-color: #7DBB89;
+    color: #25422D;
+}
+
+.legenda-braco .marcador-grau.grau-6 {
+    background-color: #E8A6C8;
+    border-color: #D486B0;
+    color: #4D2B3D;
+}
+
+.legenda-braco .marcador-grau.grau-7 {
+    background-color: #7471c5;
+    border-color: #909DAA;
+    color: #29343E;
+}
+
+/* Alinhamento entre marcador e nome */
+.legenda-braco li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* =========================================================
+   estilização do botão de voltar ao topo
+   ========================================================= */
+
+
+.botao-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 24px;
+    padding: 9px 14px;
+
+    color: #475569;
+    background-color: #ffffff;
+
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.botao-voltar:hover {
+    color: #1d4ed8;
+    background-color: #f1f5f9;
+    border-color: #bfdbfe;
+}
+
+.botao-voltar:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 3px;
+}
+
+.botao-voltar span {
+    font-size: 1.15rem;
+    line-height: 1;
+}

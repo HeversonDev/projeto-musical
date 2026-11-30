@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campo Harmônico | Cérebro Musical</title>
+
+    <link rel="stylesheet" href="../assets/css/campoHarmonico.css">
+
+</head>
+
+
+<body>
+
+    <main>
+
+        <section
+            class="ferramenta campo-harmonico"
+            id="ferramentaCampoHarmonico"
+        >
+
+            <!-- CABEÇALHO -->
+
+            <header class="ferramenta-header">
+
+                <a href="../index.html" class="botao-voltar">
+                    <span aria-hidden="true">←</span>
+                    Voltar ao menu
+                </a>
+
+                <div>
+
+                    <span class="ferramenta-label">
+                        TEORIA MUSICAL
+                    </span>
+
+                    <h2>
+                        Campo Harmônico Maior
+                    </h2>
+
+                    <p>
+                        Escolha uma tonalidade para estudar
+                        seu campo harmônico e a estrutura de
+                        seus acordes.
+                    </p>
+
+                </div>
+
+            </header>
+
+
+            <!-- SELEÇÃO DA TÔNICA -->
+
+            <section class="selecao-tonica">
+
+                <header class="secao-header">
+
+                    <span class="ferramenta-label">
+                        TONALIDADE
+                    </span>
+
+                    <h3>
+                        Escolha uma tônica
+                    </h3>
+
+                </header>
+
+
+                <div class="grupo-tonalidades">
+
+                    <div class="grupo-tonalidades-header">
+
+                        <h4>
+                            Sustenidos
+                        </h4>
+
+                        <span>♯</span>
+
+                    </div>
+
+
+                    <div
+                        class="tonalidades"
+                        id="tonalidadesSustenidos"
+                    >
+                        <!-- Gerado pelo JavaScript -->
+                    </div>
+
+                </div>
+
+
+                <div class="grupo-tonalidades">
+
+                    <div class="grupo-tonalidades-header">
+
+                        <h4>
+                            Bemóis
+                        </h4>
+
+                        <span>♭</span>
+
+                    </div>
+
+
+                    <div
+                        class="tonalidades"
+                        id="tonalidadesBemols"
+                    >
+                        <!-- Gerado pelo JavaScript -->
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CAMPO HARMÔNICO SELECIONADO -->
+
+            <section
+                class="campo-harmonico-detalhes"
+                id="campoHarmonicoDetalhes"
+                hidden
+            >
+
+                <header class="campo-harmonico-detalhes-header">
+
+                    <span class="ferramenta-label">
+                        CAMPO HARMÔNICO SELECIONADO
+                    </span>
+
+                    <h3 id="nomeCampoHarmonico">
+                        —
+                    </h3>
+
+                </header>
+
+
+                <!-- VISUALIZAÇÃO DO CAMPO -->
+
+                <section class="campo-harmonico-visao">
+
+                    <div class="linha-estrutura">
+
+                        <span class="estrutura-label">
+                            Graus
+                        </span>
+
+                        <div
+                            class="estrutura-valores"
+                            id="linhaGraus"
+                        >
+                            <!-- Gerado pelo JavaScript -->
+                        </div>
+
+                    </div>
+
+
+                    <div class="linha-estrutura">
+
+                        <span class="estrutura-label">
+                            Acordes
+                        </span>
+
+                        <div
+                            class="estrutura-valores"
+                            id="linhaAcordes"
+                        >
+                            <!-- Gerado pelo JavaScript -->
+                        </div>
+
+                    </div>
+
+
+                    <div class="linha-estrutura">
+
+                        <span class="estrutura-label">
+                            Notas
+                        </span>
+
+                        <div
+                            class="estrutura-valores"
+                            id="linhaNotas"
+                        >
+                            <!-- Gerado pelo JavaScript -->
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DETALHES DOS ACORDES -->
+
+                <section class="acordes-detalhes">
+
+                    <header class="secao-header">
+
+                        <span class="ferramenta-label">
+                            ESTRUTURA
+                        </span>
+
+                        <h3>
+                            Acordes do campo harmônico
+                        </h3>
+
+                    </header>
+
+
+                    <div class="tabela-container">
+
+                        <table class="tabela-acordes">
+
+                                    <thead>
+
+                                        <tr>
+
+                                            <th>
+                                                Grau
+                                            </th>
+
+                                            <th>
+                                                Acorde
+                                            </th>
+
+                                            <th>
+                                                Função harmônica
+                                            </th>
+
+                                            <th>
+                                                Tríade
+                                            </th>
+
+                                            <th>
+                                                Tipo
+                                            </th>
+
+                                        </tr>
+
+                                    </thead>
+
+
+                            <tbody id="tabelaAcordes">
+                                <!-- Gerado pelo JavaScript -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <script src="../assets/jscript/memoriaMusical.js"></script>
+    <script src="../assets/jscript/regrasDeCalculos.js"></script>
+    <script src="../assets/jscript/renderizacao/campoHarmonico.js"></script>
+
+</body>
+
+</html>

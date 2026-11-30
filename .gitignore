@@ -1,0 +1,16 @@
+# Local credentials and environment settings
+.env
+.env.*
+!.env.example
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and generated output
+*.log
+dist/
+build/

@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Estudo de Graus | Cérebro Musical</title>
+
+    <link rel="stylesheet" href="../assets/css/estudoGraus.css">
+</head>
+<body>
+
+    <main class="ferramenta estudo-graus">
+
+        <header class="ferramenta-header">
+
+            <a href="../index.html" class="botao-voltar">
+                <span aria-hidden="true">←</span>
+                Voltar ao menu
+            </a>
+
+            <span class="ferramenta-label">
+                TREINAMENTO MUSICAL
+            </span>
+
+            <h1>Estudo de Graus</h1>
+
+            <p>
+                Pratique os graus e memorize as notas
+                das escalas maiores.
+            </p>
+
+        </header>
+
+        <!-- CONFIGURAÇÃO DO ESTUDO -->
+
+        <section class="configuracao-estudo" id="configuracaoEstudo">
+
+            <header class="secao-header">
+                <h2>Configure seu estudo</h2>
+                <p>Escolha como deseja praticar.</p>
+            </header>
+
+            <!-- MODO DE ESTUDO -->
+
+            <fieldset class="grupo-configuracao">
+
+                <legend>Como deseja estudar?</legend>
+
+                <label class="opcao-radio">
+                    <input
+                        type="radio"
+                        name="modoEstudo"
+                        value="especifica"
+                        checked
+                    >
+                    <span>Escolher uma escala</span>
+                </label>
+
+                <label class="opcao-radio">
+                    <input
+                        type="radio"
+                        name="modoEstudo"
+                        value="aleatoria"
+                    >
+                    <span>Estudar escalas aleatórias</span>
+                </label>
+
+            </fieldset>
+
+            <!-- ESCALA -->
+
+            <div class="campo-configuracao" id="campoEscala">
+
+                <label for="seletorEscala">
+                    Tonalidade
+                </label>
+
+                <select id="seletorEscala">
+                    <option value="">Selecione uma escala</option>
+                </select>
+
+            </div>
+
+            <!-- GRAUS -->
+
+            <fieldset class="grupo-configuracao">
+
+                <legend>Quais graus deseja estudar?</legend>
+
+                <p class="texto-ajuda">
+                    Você pode selecionar um ou vários graus.
+                </p>
+
+                <div class="selecao-graus">
+
+                    <label>
+                        <input type="checkbox" name="grausEstudo" value="1">
+                        <span>1º grau</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="grausEstudo" value="2">
+                        <span>2º grau</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="grausEstudo" value="3">
+                        <span>3º grau</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="grausEstudo" value="4">
+                        <span>4º grau</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="grausEstudo" value="5">
+                        <span>5º grau</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="grausEstudo" value="6">
+                        <span>6º grau</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="grausEstudo" value="7">
+                        <span>7º grau</span>
+                    </label>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="botao-secundario"
+                    id="selecionarTodosGraus"
+                >
+                    Selecionar todos
+                </button>
+
+            </fieldset>
+
+            <!-- DIFICULDADE -->
+
+            <fieldset class="grupo-configuracao">
+
+                <legend>Nível de dificuldade</legend>
+
+                <label class="opcao-radio">
+                    <input
+                        type="radio"
+                        name="nivelEstudo"
+                        value="1"
+                        checked
+                    >
+                    <span>
+                        <strong>Nível 1 — Completar a escala</strong>
+                        <small>Preencha as lacunas da tabela.</small>
+                    </span>
+                </label>
+
+                <label class="opcao-radio">
+                    <input
+                        type="radio"
+                        name="nivelEstudo"
+                        value="2"
+                    >
+                    <span>
+                        <strong>Nível 2 — Perguntas individuais</strong>
+                        <small>Responda uma pergunta por vez.</small>
+                    </span>
+                </label>
+
+            </fieldset>
+
+            <!-- TIPO DE PERGUNTA DO NÍVEL 2 -->
+
+            <fieldset
+                class="grupo-configuracao"
+                id="configuracaoTipoPergunta"
+                hidden
+            >
+
+                <legend>O que deseja praticar?</legend>
+
+                <label class="opcao-radio">
+                    <input
+                        type="radio"
+                        name="tipoPergunta"
+                        value="nota"
+                        checked
+                    >
+                    <span>Descobrir a nota pelo grau</span>
+                </label>
+
+                <label class="opcao-radio">
+                    <input
+                        type="radio"
+                        name="tipoPergunta"
+                        value="grau"
+                    >
+                    <span>Descobrir o grau pela nota</span>
+                </label>
+
+                <label class="opcao-radio">
+                    <input
+                        type="radio"
+                        name="tipoPergunta"
+                        value="ambos"
+                    >
+                    <span>Alternar entre os dois tipos</span>
+                </label>
+
+            </fieldset>
+
+            <button
+                type="button"
+                class="botao-principal"
+                id="iniciarEstudo"
+            >
+                Iniciar estudo
+            </button>
+
+            <p
+                class="mensagem-configuracao"
+                id="mensagemConfiguracao"
+                role="status"
+                hidden
+            ></p>
+
+        </section>
+
+        <!-- ÁREA DO EXERCÍCIO -->
+
+        <section
+            class="area-exercicio"
+            id="areaExercicio"
+            hidden
+        >
+            <div id="conteudoExercicio"></div>
+        </section>
+
+        <!-- RESULTADO FINAL -->
+
+        <section
+            class="resultado-estudo"
+            id="resultadoEstudo"
+            hidden
+        >
+            <div id="conteudoResultado"></div>
+        </section>
+
+    </main>
+
+    <script src="../assets/jscript/memoriaMusical.js"></script>
+    <script src="../assets/jscript/regrasDeCalculos.js"></script>
+    <script src="../assets/jscript/renderizacao/estudoGraus.js"></script>
+    <script src="../assets/jscript/paginas/estudoGraus.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa das Escalas | Cérebro Musical</title>
+    <link rel="stylesheet" href="../assets/css/mapaEscalas.css">
+</head>
+<body>
+    
+<section class="ferramenta mapa-escalas" id="mapaEscalas">
+
+    <header class="ferramenta-header">
+
+        <a href="../index.html" class="botao-voltar">
+            <span aria-hidden="true">←</span>
+            Voltar ao menu
+        </a>
+
+        <div>
+            <span class="ferramenta-label">TEORIA MUSICAL</span>
+
+            <h2>
+                Mapa das Escalas
+            </h2>
+
+            <p>
+                Visualize as notas das escalas maiores em todas as tonalidades.
+            </p>
+        </div>
+
+    </header>
+
+
+    <!-- ================================= -->
+    <!-- ESCALAS COM SUSTENIDOS             -->
+    <!-- ================================= -->
+
+    <div class="grupo-escalas">
+
+        <div class="grupo-header">
+
+            <h3>
+                Tonalidades com sustenidos
+            </h3>
+
+            <span class="grupo-info">
+                ♯
+            </span>
+
+        </div>
+
+
+        <div class="tabela-container">
+
+            <table class="tabela-escalas">
+
+                <thead>
+
+                    <!-- Nome dos graus -->
+                    <tr class="linha-qualidades">
+
+                        <th scope="col">
+                            I
+                        </th>
+
+                        <th scope="col">
+                            II
+                        </th>
+
+                        <th scope="col">
+                            III
+                        </th>
+
+                        <th scope="col">
+                            IV
+                        </th>
+
+                        <th scope="col">
+                            V
+                        </th>
+
+                        <th scope="col">
+                            VI
+                        </th>
+
+                        <th scope="col">
+                            VII
+                        </th>
+
+                        <th scope="col">
+                            VIII
+                        </th>
+
+                    </tr>
+
+
+                    <!-- Intervalos -->
+                    <tr class="linha-intervalos">
+
+                        <th scope="col">
+                            1J
+                        </th>
+
+                        <th scope="col">
+                            2M
+                        </th>
+
+                        <th scope="col">
+                            3M
+                        </th>
+
+                        <th scope="col">
+                            4J
+                        </th>
+
+                        <th scope="col">
+                            5J
+                        </th>
+
+                        <th scope="col">
+                            6M
+                        </th>
+
+                        <th scope="col">
+                            7M
+                        </th>
+
+                        <th scope="col">
+                            8J
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <!--
+                    O JavaScript irá preencher
+                    estas linhas.
+                -->
+
+                <tbody id="tabelaSustenidos">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================= -->
+    <!-- ESCALAS COM BEMÓIS                 -->
+    <!-- ================================= -->
+
+    <div class="grupo-escalas">
+
+        <div class="grupo-header">
+
+            <h3>
+                Tonalidades com bemóis
+            </h3>
+
+            <span class="grupo-info">
+                ♭
+            </span>
+
+        </div>
+
+
+        <div class="tabela-container">
+
+            <table class="tabela-escalas">
+
+                <thead>
+
+                    <!-- Nome dos graus -->
+                    <tr class="linha-qualidades">
+
+                        <th scope="col">
+                            I
+                        </th>
+
+                        <th scope="col">
+                            II
+                        </th>
+
+                        <th scope="col">
+                            III
+                        </th>
+
+                        <th scope="col">
+                            IV
+                        </th>
+
+                        <th scope="col">
+                            V
+                        </th>
+
+                        <th scope="col">
+                            VI
+                        </th>
+
+                        <th scope="col">
+                            VII
+                        </th>
+
+                        <th scope="col">
+                            VIII
+                        </th>
+
+                    </tr>
+
+
+                    <!-- Intervalos -->
+                    <tr class="linha-intervalos">
+
+                        <th scope="col">
+                            1J
+                        </th>
+
+                        <th scope="col">
+                            2M
+                        </th>
+
+                        <th scope="col">
+                            3M
+                        </th>
+
+                        <th scope="col">
+                            4J
+                        </th>
+
+                        <th scope="col">
+                            5J
+                        </th>
+
+                        <th scope="col">
+                            6M
+                        </th>
+
+                        <th scope="col">
+                            7M
+                        </th>
+
+                        <th scope="col">
+                            8J
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <!--
+                    O JavaScript irá preencher
+                    estas linhas.
+                -->
+
+                <tbody id="tabelaBemols">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================= -->
+    <!-- ESCALA SELECIONADA                 -->
+    <!-- ================================= -->
+
+    <section
+        class="escala-selecionada"
+        id="escalaSelecionada"
+        aria-live="polite"
+    >
+
+        <div class="escala-selecionada-header">
+
+            <span class="ferramenta-label">
+                ESCALA SELECIONADA
+            </span>
+
+            <h3 id="nomeEscalaSelecionada">
+                Selecione uma tonalidade
+            </h3>
+
+        </div>
+
+
+        <div
+            class="notas-escala-selecionada"
+            id="notasEscalaSelecionada"
+        >
+
+            <!--
+                O JavaScript irá inserir
+                as notas da escala aqui.
+            -->
+
+        </div>
+
+    </section>
+
+</section>
+
+
+    <script src="../assets/jscript/memoriaMusical.js"></script>
+    <script src="../assets/jscript/regrasDeCalculos.js"></script>
+    <script src="../assets/jscript/renderizacao/mapaEscalas.js"></script>
+</body>
+</html>
